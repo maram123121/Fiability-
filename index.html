@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiabilité Engineering</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Welcome Page */
+    .welcome-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(135deg, #5583d8 0%, #ee72dd 50%, #7e22ce 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: fadeOut 1s ease-in-out 4s forwards;
+    }
+
+    .welcome-screen.hidden {
+      display: none;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    .welcome-content {
+      text-align: center;
+      color: white;
+      padding: 2rem;
+    }
+
+    .welcome-logo {
+      font-size: 5rem;
+      margin-bottom: 2rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .welcome-title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      animation: slideInFromLeft 1s ease-out;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+    }
+
+    @keyframes slideInFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .welcome-subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      animation: slideInFromRight 1s ease-out 0.3s backwards;
+      opacity: 0.9;
+    }
+
+    @keyframes slideInFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 0.9;
+        transform: translateX(0);
+      }
+    }
+
+    .welcome-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+      animation: fadeIn 1s ease-out 0.6s backwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .welcome-info-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      font-size: 1.2rem;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .welcome-loader {
+      margin-top: 3rem;
+      animation: fadeIn 1s ease-out 1s backwards;
+    }
+
+    .loader-dots {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .loader-dot {
+      width: 15px;
+      height: 15px;
+      background: white;
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .loader-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .loader-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+      }
+    }
+
+    .skip-button {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1s ease-out 2s backwards;
+    }
+
+    .skip-button:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.3s;
+      font-family: inherit;
+    }
+
+    .nav-links button:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      padding: 2rem 0;
+      min-height: calc(100vh - 200px);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      color: #9ab9f1;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #82a5e1;
+      margin-bottom: 1rem;
+    }
+
+    /* Page 1 - Définition */
+    .definition {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+      border-top: 5px solid #1e3c72;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 3rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .hero-banner h1 {
+      color: white;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .hero-banner p {
+      font-size: 1.3rem;
+      opacity: 0.95;
+    }
+
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .info-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 4px solid #2a5298;
+    }
+
+    .info-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .info-card-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-card h3 {
+      color: #1e3c72;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .def-box {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .def-box p {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .formule {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+      padding: 1.5rem;
+      border-left: 5px solid #2a5298;
+      margin: 2rem 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .formule h3 {
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+    }
+
+    .formule p {
+      font-family: 'Courier New', monospace;
+      font-size: 1.2rem;
+    }
+
+    .def-box ul {
+      margin-left: 2rem;
+      margin-top: 1rem;
+    }
+
+    .def-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Équipe */
+    .equipe {
+      margin-top: 3rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .team-member {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 3px solid #2a5298;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .team-member img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 5px solid #2a5298;
+      background: #e0e0e0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .team-member h3 {
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .poste {
+      color: #666;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .btn-cv {
+      display: inline-block;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: all 0.3s;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(30, 60, 114, 0.3);
+    }
+
+    .btn-cv:hover {
+      background: linear-gradient(135deg, #2a5298 0%, #7e22ce 100%);
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(30, 60, 114, 0.4);
+    }
+
+    /* Page 2 - Généralités */
+    .generalites {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .content-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .content-box ul {
+      margin-left: 2rem;
+      margin-top: 1rem;
+    }
+
+    .content-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Exemples */
+    .exemples {
+      margin-top: 3rem;
+    }
+
+    .exemple-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .exemple-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .exemple-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .exemple-card h3 {
+      color: #1e3c72;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .metric {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .metric .number {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2a5298;
+    }
+
+    .metric .label {
+      display: block;
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+
+    /* Bouton vidéo ajouté */
+    .btn-video {
+      display: inline-block;
+      background: #ff0000;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      border-radius: 25px;
+      margin-top: 1rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+    }
+
+    .btn-video:hover {
+      background: #cc0000;
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+    }
+
+    /* Bénéfices */
+    .benefices {
+      margin-top: 3rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .benefit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .benefit-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .benefit-item .icon {
+      font-size: 2rem;
+    }
+
+    .benefit-item h4 {
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Page 3 - Documentation */
+    .documentation {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: #666;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .doc-section {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 15px;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .doc-section:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .section-number {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .doc-section h3 {
+      color: white;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      padding-right: 60px;
+    }
+
+    .btn-doc {
+      display: inline-block;
+      background: white;
+      color: #1e3c72;
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-doc:hover {
+      background: #f0f4ff;
+      transform: scale(1.05);
+    }
+
+    /* Page 4 - Projets */
+    .projets {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .projets-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .projet-card {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .projet-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .projet-card h2 {
+      color: white;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .projet-card .description {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .btn-projet {
+      display: inline-block;
+      background: white;
+      color: #f5576c;
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-projet:hover {
+      background: #f0f0f0;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    }
+
+    footer p {
+      margin: 0.5rem 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar .container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .team-grid,
+      .exemple-grid,
+      .sections-grid,
+      .projets-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Screen -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-content">
+      <div class="welcome-logo">🎓</div>
+      <h1 class="welcome-title">Bienvenue</h1>
+      <p class="welcome-subtitle">Projet Ingénierie de Fiabilité</p>
+      
+      <div class="welcome-info">
+        <div class="welcome-info-item">
+          <span>👨‍🏫</span>
+          <span>Prof. Faycel Ben Hmida</span>
+        </div>
+        <div class="welcome-info-item">
+          <span>🏛️</span>
+          <span>ENSIT - École Nationale superieur d'Ingénieur Tunis </span>
+        </div>
+        <div class="welcome-info-item">
+          <span>📚</span>
+          <span>Fiabilité & Maintenance</span>
+        </div>
+      </div>
+      
+      <div class="welcome-loader">
+        <div class="loader-dots">
+          <div class="loader-dot"></div>
+          <div class="loader-dot"></div>
+          <div class="loader-dot"></div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="skip-button" onclick="skipWelcome()">Passer l'intro →</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <h1 class="logo">Fiabilité Engineering</h1>
+      <ul class="nav-links">
+        <li><button onclick="showPage('page1')">Accueil</button></li>
+        <li><button onclick="showPage('page2')">Généralités</button></li>
+        <li><button onclick="showPage('page3')">Documentation</button></li>
+        <li><button onclick="showPage('page4')">Projets</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page 1 - Définition -->
+  <div id="page1" class="page active">
+    <main class="container">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <h1>🎓 Projet Fiabilité Engineering</h1>
+        <p>Excellence Académique en Ingénierie de la Fiabilité</p>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-icon">👨‍🏫</div>
+          <h3>Encadré par</h3>
+          <p style="font-size: 1.2rem; font-weight: bold; color: #1e3c72;">Prof. Faycel Ben Hmida</p>
+          <p style="color: #666; margin-top: 0.5rem;">Expert en Fiabilité et Maintenance</p>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-card-icon">🏛️</div>
+          <h3>Institution</h3>
+          <p style="font-size: 1.2rem; font-weight: bold; color: #1e3c72;">ENSIT</p>
+          <p style="color: #666; margin-top: 0.5rem;">École Nationale superieur d'Ingénieur de Tunis</p>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-card-icon">📚</div>
+          <h3>Domaine</h3>
+          <p style="font-size: 1.2rem; font-weight: bold; color: #1e3c72;">Ingénierie de Fiabilité</p>
+          <p style="color: #666; margin-top: 0.5rem;">Analyse, Maintenance et Optimisation</p>
+        </div>
+      </div>
+      
+      <section class="definition">
+        <div class="def-box">
+          <h2>À propos de ce projet</h2>
+          <p>Ce site web a été développé dans le cadre d'un projet académique sur la <strong>Fiabilité</strong>, une discipline essentielle en ingénierie.</p>
+          
+          <h3>🎯 Objectifs du projet :</h3>
+          <ul>
+            <li>Présenter les concepts fondamentaux de la fiabilité</li>
+            <li>Illustrer les applications pratiques dans différents secteurs</li>
+            <li>Fournir une documentation technique accessible</li>
+            <li>Partager des études de cas et projets réels</li>
+          </ul>
+          
+          <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #1e3c7210 0%, #2a529810 100%); border-radius: 10px; text-align: center;">
+            <p style="font-size: 1.1rem; color: #1e3c72; font-weight: 500;">
+              💡 "La fiabilité est la clé de l'excellence industrielle et de la sécurité des systèmes"
+            </p>
+          </div>
+        </div>
+      </section>
+      
+      <section class="equipe">
+        <h2>Notre Équipe</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <img src="img/img11.png" alt="Belgharat Maram">
+            <h3>Belgharat Maram</h3>
+            <p class="poste">Eleve ingenieur</p>
+            <a href="cv/Maram_Belgharat.pdf" class="btn-cv" target="_blank">Voir CV</a>
+          </div>
+          
+          <div class="team-member">
+            <img src="img/img1.png" alt="Chennenaoui Yassine">
+            <h3>Chennenaoui Yassine</h3>
+            <p class="poste">Eleve ingenieur</p>
+            <a href="cv/chenneoui cv.pdf" class="btn-cv" target="_blank">Voir CV</a>
+          </div>
+          
+          <div class="team-member">
+            <img src="img/img2.png" alt="Zmitri Sayda">
+            <h3>Zmitri Sayda</h3>
+            <p class="poste">Eleve ingenieur</p>
+            <a href="cv/ZMITRI Saida.pdf" class="btn-cv" target="_blank">Voir CV</a>
+          </div>
+          
+          <div class="team-member">
+            <img src="img/img3.png" alt="Mouelhi Hela ">
+            <h3>Mouelhi Hela</h3>
+            <p class="poste">Eleve ingenieur</p>
+            <a href="cv/CV-Hela-Mouelhi.pdf" class="btn-cv" target="_blank">Voir CV</a>
+          </div>
+          
+          <div class="team-member">
+            <img src="img/img4.png" alt="Jdey Ibtihel">
+            <h3>Jdey Ibtihel</h3>
+            <p class="poste">Eleve ingenieur</p>
+            <a href="cv/IBTIHEL-JDEY-CV-2.pdf" class="btn-cv" target="_blank">Voir CV</a>
+          </div>
+          
+          <div class="team-member">
+            <img src="img/img5.png" alt="Slimen Chaima">
+            <h3>Slimen Chaima</h3>
+            <p class="poste">Eleve ingenieur </p>
+            <a href="cv/chaima cv.pdf" class="btn-cv" target="_blank">Voir CV</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Page 2 - Généralités -->
+  <div id="page2" class="page">
+    <main class="container">
+      <h1>Généralités sur la Fiabilité</h1>
+      
+      <section class="generalites">
+        <div class="content-box">
+          <h2>Introduction à l'Ingénierie de Fiabilité</h2>
+          <p>L'ingénierie de fiabilité est une discipline qui combine statistiques, probabilités et ingénierie pour améliorer la performance des systèmes techniques.</p>
+        </div>
+        
+        <div class="content-box">
+          <h2>Historique</h2>
+          <p>L'étude formelle de la fiabilité a émergé pendant la Seconde Guerre mondiale avec l'analyse des défaillances d'équipements militaires. Depuis, elle s'est étendue à tous les secteurs industriels.</p>
+        </div>
+        
+        <div class="content-box">
+          <h2>Méthodologies Principales</h2>
+          <ul>
+            <li><strong>AMDEC</strong> : Analyse des Modes de Défaillance, de leurs Effets et de leur Criticité</li>
+            <li><strong>FTA</strong> : Analyse par Arbre de Défaillances</li>
+            <li><strong>RBD</strong> : Diagrammes de Fiabilité</li>
+            <li><strong>Analyse de Weibull</strong> : Modélisation statistique des défaillances</li>
+          </ul>
+        </div>
+      </section>
+      
+      <section class="exemples">
+        <h2>Exemples d'Utilisation</h2>
+        
+        <div class="exemple-grid">
+          <div class="exemple-card">
+            <h3>🏭 Industrie Automobile</h3>
+            <p>Analyse de fiabilité des composants critiques (moteurs, freins, systèmes électroniques) pour garantir la sécurité et réduire les rappels de véhicules.</p>
+            <div class="metric">
+              <span class="number">99.9%</span>
+              <span class="label">Fiabilité ciblée</span>
+            </div>
+          </div>
+          
+          <div class="exemple-card">
+            <h3>✈️ Aéronautique</h3>
+            <p>Maintenance prédictive des avions basée sur l'analyse de fiabilité pour optimiser la sécurité des vols et réduire les coûts de maintenance.</p>
+            <div class="metric">
+              <span class="number">10<sup>-9</sup></span>
+              <span class="label">Taux de défaillance/heure</span>
+            </div>
+          </div>
+          
+          <div class="exemple-card">
+            <h3>⚡ Énergie</h3>
+            <p>Fiabilité des réseaux électriques et centrales de production pour assurer une alimentation continue et prévenir les pannes massives.</p>
+            <div class="metric">
+              <span class="number">99.99%</span>
+              <span class="label">Disponibilité requise</span>
+            </div>
+          </div>
+          
+          <div class="exemple-card">
+            <h3>🏥 Médical</h3>
+            <p>Fiabilité des équipements médicaux critiques (respirateurs, moniteurs) où toute défaillance peut avoir des conséquences graves.</p>
+            <div class="metric">
+              <span class="number">100%</span>
+              <span class="label">Objectif de disponibilité</span>
+            </div>
+          </div>
+          
+          <div class="exemple-card">
+            <h3>🏗️ Infrastructure</h3>
+            <p>Analyse de fiabilité structurelle des ponts, bâtiments et infrastructures critiques pour assurer leur sécurité à long terme.</p>
+            <div class="metric">
+              <span class="number">50-100 ans</span>
+              <span class="label">Durée de vie visée</span>
+            </div>
+          </div>
+          
+          <div class="exemple-card">
+            <h3>💻 Technologies</h3>
+            <p>Fiabilité des systèmes informatiques, data centers et services cloud pour garantir une disponibilité maximale des services.</p>
+            <div class="metric">
+              <span class="number">99.999%</span>
+              <span class="label">SLA Cloud</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="benefices">
+        <h2>Bénéfices de l'Ingénierie de Fiabilité</h2>
+        <div class="benefit-list">
+          <div class="benefit-item">
+            <span class="icon">💰</span>
+            <div>
+              <h4>Réduction des coûts</h4>
+              <p>Diminution des pannes imprévues et optimisation de la maintenance</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="icon">🛡️</span>
+            <div>
+              <h4>Amélioration de la sécurité</h4>
+              <p>Identification proactive des risques et prévention des accidents</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="icon">📈</span>
+            <div>
+              <h4>Performance accrue</h4>
+              <p>Augmentation de la disponibilité et de la productivité</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="icon">✅</span>
+            <div>
+              <h4>Conformité réglementaire</h4>
+              <p>Respect des normes de qualité et de sécurité</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Page 3 - Documentation -->
+  <div id="page3" class="page">
+    <main class="container">
+      <h1>Documentation Technique</h1>
+      
+      <section class="documentation">
+        <p class="intro">Accédez à notre documentation complète sur les différentes méthodologies et outils de l'ingénierie de fiabilité.</p>
+        
+        <div class="sections-grid">
+          <div class="doc-section">
+            <div class="section-number">1</div>
+            <h3>Généralités sur la Maintenance Industrielle</h3>
+            <a href="sec/Section-1 (1).docx" class="btn-doc" target="_blank">📄 Consulter le document</a>
+          </div>
+          
+          <div class="doc-section">
+            <div class="section-number">2</div>
+            <h3>Maintenance 4.0 et GMAO 4.0</h3>
+            <a href="sec/Section-2 (1).docx" class="btn-doc" target="_blank">📄 Consulter le document</a>
+          </div>
+          
+          <div class="doc-section">
+            <div class="section-number">3</div>
+            <h3>Maintenance Préventive</h3>
+            <a href="sec/Creation-dun-plan-de-maintenance-preventive-efficace.pdf" class="btn-doc" target="_blank">📄 Consulter le document</a>
+          </div>
+          
+          <div class="doc-section">
+            <div class="section-number">4</div>
+            <h3>Lean Maintenance</h3>
+            <a href="sec/etudiant4 (1).docx" class="btn-doc" target="_blank">📄 Consulter le document</a>
+          </div>
+          
+          <div class="doc-section">
+            <div class="section-number">5</div>
+            <h3>Analyse AMDEC</h3>
+            <a href="sec/AMDEC.pdf.crdownload" class="btn-doc" target="_blank">📄 Consulter le document</a>
+          </div>
+          
+          <div class="doc-section">
+            <div class="section-number">6</div>
+            <h3>Normes et Réglementation</h3>
+            <a href="sec/Guide d'estimation de fiabilité (présentation)_0.pdf" class="btn-doc" target="_blank">📄 Consulter le document</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Page 4 - Projets -->
+  <div id="page4" class="page">
+    <main class="container">
+      <h1>Nos Projets</h1>
+      
+      <section class="projets">
+        <p class="intro">Découvrez nos réalisations et études de cas dans le domaine de la fiabilité.</p>
+        
+        <div class="projets-container">
+          <div class="projet-card">
+            <h2>Analyse FMDS et Maintenance Prédictive des Moteurs à
+Turbines à Gaz à l'aide du Dataset C-MAPSS FD001</h2>
+            <p class="description">Ce projet consiste à exploiter le dataset C-MAPSS FD001 pour réaliser une analyse FMDS (Fiabilité, Maintenabilité, Disponibilité, Sécurité) des moteurs à turbines à gaz, en étudiant l'évolution des capteurs et les modes de défaillance. Il vise également à mettre en œuvre des techniques de maintenance prédictive afin d'estimer la durée de vie restante (RUL) et anticiper les pannes avant qu'elles ne surviennent.</p>
+            <a href="sec/Rapport_fiabilité.pdf" class="btn-projet" target="_blank">📑 Voir le projet complet</a>
+          </div>
+          
+          <div class="projet-card">
+            <h2>Batteri Li-Ion</h2>
+            <p class="description">Ce projet porte sur l'étude des batteries Li-Ion à travers une analyse FMDS (Fiabilité, Maintenabilité, Disponibilité, Sécurité) en exploitant les paramètres électriques et thermiques. Il vise à mettre en œuvre la maintenance prédictive pour estimer l'état de santé (SoH) et anticiper le vieillissement ou les défaillances de la batterie.</p>
+            <a href="sec/batterie_li_ion.pdf" class="btn-projet" target="_blank">📑 Voir le projet complet</a>
+          </div>
+          
+          <div class="projet-card">
+            <h2>Projet Certification ISO</h2>
+            <p class="description">Accompagnement d'une entreprise dans l'obtention de la certification ISO 9001 avec focus sur la fiabilité des processus.</p>
+            <a href="projets/projet3.pdf" class="btn-projet" target="_blank">📑 Voir le projet complet</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Fiabilité Engineering - Tous droits réservés</p>
+      <p>Tunis, Tunisie</p>
+    </div>
+  </footer>
+
+  <script>
+    // Données des vidéos pour chaque exemple
+    const videoLinks = {
+      automobile: "https://youtu.be/7BM-Sg-a8rY?si=IWaun4nbPieecCvJ",
+      aeronautique: "https://youtu.be/b0hq4E_YKs0?si=i9VYRW2ju3AO1Vui",
+      energie: "https://youtu.be/z1thf58O5Ac?si=-i5hCmE9tUruLWJt",
+      medical: "https://youtu.be/DLKoyZvpk3A?si=LUAGIQNgG0CpmEWw",
+      infrastructure: "https://youtu.be/04xaUUB7mc8?si=rV4uuJgnidm2L1qA",
+      technologies: "https://youtu.be/Gxw2m_zZfoU?si=bmKXZ-hlKEW9GoSm"
+    };
+
+    // Fonction pour ajouter les boutons vidéo
+    function addVideoButtons() {
+      const exempleCards = document.querySelectorAll('.exemple-card');
+      const categories = ['automobile', 'aeronautique', 'energie', 'medical', 'infrastructure', 'technologies'];
+      
+      exempleCards.forEach((card, index) => {
+        if (index < categories.length) {
+          const videoButton = document.createElement('a');
+          videoButton.href = videoLinks[categories[index]];
+          videoButton.target = '_blank';
+          videoButton.className = 'btn-video';
+          videoButton.innerHTML = '▶️ Voir la vidéo explicative';
+          
+          // Insérer le bouton après la métrique
+          const metric = card.querySelector('.metric');
+          if (metric) {
+            metric.parentNode.insertBefore(videoButton, metric.nextSibling);
+          }
+        }
+      });
+    }
+
+    // Gestion de l'écran de bienvenue
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.getElementById('welcomeScreen').classList.add('hidden');
+      }, 5000);
+      
+      // Ajouter les boutons vidéo après le chargement
+      addVideoButtons();
+    });
+
+    function skipWelcome() {
+      document.getElementById('welcomeScreen').classList.add('hidden');
+    }
+
+    // Fonction pour changer de page
+    function showPage(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
